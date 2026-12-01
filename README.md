@@ -2,7 +2,7 @@
 
 # ccclub.dev
 
-Claude Code and Codex leaderboard among friends. Track coding agent token usage, costs, active status, and agent mix across Claude Code, Codex, OpenCode, Amp, Grok, Pi, and Cursor.
+Claude Code and Codex leaderboard among friends. Track coding agent token usage, costs, active status, and agent mix across Claude Code, Codex, OpenCode, Amp, Grok, Pi, Antigravity, and Cursor.
 
 <img src="assets/demo.png" alt="ccclub" width="80%" />
 
@@ -40,9 +40,10 @@ Supported sources:
 | Amp | `~/.local/share/amp/threads` |
 | Pi | `~/.pi/agent/sessions` |
 | Grok | `~/.grok/sessions/**/updates.jsonl` |
+| Antigravity | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` (also `antigravity-cli`, `antigravity-ide`) |
 | Cursor | Cursor's dashboard API — **opt-in**: `ccclub sources enable cursor` |
 
-If you use the default locations, there is nothing to configure. Custom locations are supported with `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `OPENCODE_DATA_DIR`, `AMP_DATA_DIR`, `PI_AGENT_DIR`, and `GROK_HOME`.
+If you use the default locations, there is nothing to configure. Custom locations are supported with `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `OPENCODE_DATA_DIR`, `AMP_DATA_DIR`, `PI_AGENT_DIR`, `GROK_HOME`, and `ANTIGRAVITY_HOME`.
 
 ### Cursor is opt-in
 
@@ -156,7 +157,7 @@ packages/
   worker/     Cloudflare Worker — Hono API + KV + dashboard
 ```
 
-Auto-sync: `ccclub init` installs Claude Code `SessionEnd` + `Stop` hooks and a lightweight background sync that keeps Codex, OpenCode, Amp, Grok, and Pi fresh (throttled to once per 5 minutes). The background sync reads `~/.ccclub/config.json`, so an opt-in source you enable is picked up there too. Neither entrypoint is ever re-pinned backward — a newer pin beats an older CLI — so to force this version back in, run `ccclub hook`.
+Auto-sync: `ccclub init` installs Claude Code `SessionEnd` + `Stop` hooks and a lightweight background sync that keeps Codex, OpenCode, Amp, Grok, Pi, and Antigravity fresh (throttled to once per 5 minutes). The background sync reads `~/.ccclub/config.json`, so an opt-in source you enable is picked up there too. Neither entrypoint is ever re-pinned backward — a newer pin beats an older CLI — so to force this version back in, run `ccclub hook`.
 
 Model pricing: costs are computed locally against a compact price table derived from [LiteLLM](https://github.com/BerriAI/litellm) — the same upstream ccusage uses. The Worker refreshes it daily and serves it at `/api/pricing`; the CLI keeps a 24-hour local cache (`~/.ccclub/pricing.json`) with a bundled snapshot as offline fallback. New models are priced correctly within a day, with no CLI update required.
 

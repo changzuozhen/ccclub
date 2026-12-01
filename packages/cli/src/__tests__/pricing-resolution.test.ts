@@ -71,6 +71,20 @@ describe("resolveModelPricing", () => {
     expect(fast.pricing).toEqual(PRICING_SNAPSHOT.models["grok-4-1-fast"]);
   });
 
+  it("keeps gemini flash and 3.x subfamilies from falling through to gemini-2.5-pro", () => {
+    const flash = resolveModelPricing("gemini-3.5-flash-preview", PRICING_SNAPSHOT);
+    expect(flash.match).toBe("family");
+    expect(flash.pricing).toEqual(PRICING_SNAPSHOT.models["gemini-3.5-flash"]);
+
+    const flashLite = resolveModelPricing("gemini-2.5-flash-lite-experimental", PRICING_SNAPSHOT);
+    expect(flashLite.match).toBe("family");
+    expect(flashLite.pricing).toEqual(PRICING_SNAPSHOT.models["gemini-2.5-flash-lite"]);
+
+    const pro3 = resolveModelPricing("gemini-3.1-pro-high", PRICING_SNAPSHOT);
+    expect(pro3.match).toBe("family");
+    expect(pro3.pricing).toEqual(PRICING_SNAPSHOT.models["gemini-3.1-pro-preview"]);
+  });
+
   it("prices unknown variants of known families", () => {
     const resolved = resolveModelPricing("claude-opus-5-experimental-20990101", PRICING_SNAPSHOT);
     expect(resolved.match).toBe("family");

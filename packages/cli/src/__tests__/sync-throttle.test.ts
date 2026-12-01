@@ -96,7 +96,7 @@ beforeEach(async () => {
   lock.acquired = 0;
   stubFetch();
   // The developer's own agent homes must stay out of this run.
-  for (const env of ["CLAUDE_CONFIG_DIR", "CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME", "CCCLUB_SOURCES"]) {
+  for (const env of ["CLAUDE_CONFIG_DIR", "CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME", "ANTIGRAVITY_HOME", "CCCLUB_SOURCES"]) {
     vi.stubEnv(env, "");
   }
   await saveConfig(BASE_CONFIG);

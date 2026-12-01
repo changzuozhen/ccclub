@@ -1,4 +1,4 @@
-export const AGENT_SOURCES = ["claude", "codex", "opencode", "amp", "pi", "grok", "cursor", "openclaw"] as const;
+export const AGENT_SOURCES = ["claude", "codex", "opencode", "amp", "pi", "grok", "antigravity", "cursor", "openclaw"] as const;
 export type AgentSource = (typeof AGENT_SOURCES)[number];
 
 /**
@@ -38,6 +38,7 @@ export const AGENT_LABELS: Record<AgentSource, string> = {
   amp: "Amp",
   pi: "Pi",
   grok: "Grok",
+  antigravity: "Antigravity",
   cursor: "Cursor",
   openclaw: "OpenClaw",
 };

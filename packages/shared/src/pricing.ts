@@ -100,6 +100,21 @@ const FAMILY_REPRESENTATIVES: Record<string, string> = {
   gpt: "gpt-5",
   o3: "gpt-5",
   o4: "gpt-5",
+  // Longest gemini stems first so flash / flash-lite / 3.x variants do not
+  // fall through to gemini-2.5-pro.
+  "gemini-3.7-flash": "gemini-3.7-flash",
+  "gemini-3.6-flash": "gemini-3.6-flash",
+  "gemini-3.5-flash-lite": "gemini-3.5-flash-lite",
+  "gemini-3.5-flash": "gemini-3.5-flash",
+  "gemini-3.1-pro": "gemini-3.1-pro-preview",
+  "gemini-3.1-flash-lite": "gemini-3.1-flash-lite",
+  "gemini-3-pro": "gemini-3-pro",
+  "gemini-3-flash": "gemini-3-flash-preview",
+  "gemini-2.5-flash-lite": "gemini-2.5-flash-lite",
+  "gemini-2.5-flash": "gemini-2.5-flash",
+  "gemini-2.5-pro": "gemini-2.5-pro",
+  "gemini-2.0-flash-lite": "gemini-2.0-flash-lite",
+  "gemini-2.0-flash": "gemini-2.0-flash",
   gemini: "gemini-2.5-pro",
   deepseek: "deepseek-chat",
   // Longest grok stems first so grok-4.6 / grok-4-1-fast do not fall through

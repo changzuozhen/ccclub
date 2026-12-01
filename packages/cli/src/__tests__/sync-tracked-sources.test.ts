@@ -125,7 +125,7 @@ beforeEach(async () => {
   cursorCollect.mockResolvedValue({ source: "cursor", entries: [], turns: [], files: 0, warnings: [] });
   stubFetch();
   // The developer's own agent homes must stay out of this run.
-  for (const env of ["CLAUDE_CONFIG_DIR", "CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME", "CCCLUB_SOURCES"]) {
+  for (const env of ["CLAUDE_CONFIG_DIR", "CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME", "ANTIGRAVITY_HOME", "CCCLUB_SOURCES"]) {
     vi.stubEnv(env, "");
   }
   await writeClaudeUsage();
@@ -151,7 +151,7 @@ describe("sync source reporting", () => {
     // Spelled out, not `[...DEFAULT_SOURCES]`: the point of the assertion is
     // that adding a source to that constant cannot silently start shipping it
     // as tracked from a plain user's machine.
-    expect(uploads[0].trackedSources).toEqual(["claude", "codex", "opencode", "amp", "pi", "grok"]);
+    expect(uploads[0].trackedSources).toEqual(["claude", "codex", "opencode", "amp", "pi", "grok", "antigravity"]);
     expect(uploads[0].trackedSources).not.toContain("cursor");
     expect(cursorCollect).not.toHaveBeenCalled();
     expect(fetched.some((url) => url.includes("cursor"))).toBe(false);

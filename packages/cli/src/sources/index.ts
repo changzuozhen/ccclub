@@ -2,6 +2,7 @@ import { AGENT_LABELS, AGENT_SOURCES, DEFAULT_SOURCES, PRICING_SNAPSHOT, createC
 import type { AgentSource, CostCalculator, UsageEntry } from "@ccclub/shared";
 import type { ScanCacheFactory } from "../scan-cache.js";
 import { ampCollector } from "./amp.js";
+import { antigravityCollector } from "./antigravity.js";
 import { claudeCollector } from "./claude.js";
 import { codexCollector } from "./codex.js";
 import { cursorCollector } from "./cursor.js";
@@ -25,6 +26,7 @@ const COLLECTORS: Partial<Record<AgentSource, AgentSourceCollector>> = {
   amp: ampCollector,
   pi: piCollector,
   grok: grokCollector,
+  antigravity: antigravityCollector,
   cursor: cursorCollector,
 };
 

@@ -29,7 +29,7 @@ beforeEach(async () => {
   vi.spyOn(console, "log").mockImplementation((...args: unknown[]) => {
     output.push(args.map(String).join(" "));
   });
-  for (const env of ["CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME"]) {
+  for (const env of ["CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME", "ANTIGRAVITY_HOME"]) {
     vi.stubEnv(env, "");
   }
   vi.stubEnv("CCCLUB_SOURCES", "claude");

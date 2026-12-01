@@ -86,7 +86,7 @@ beforeEach(async () => {
   vi.stubGlobal("fetch", vi.fn(async () => (
     { ok: true, status: 200, json: async () => ({ synced: 1 }) } as unknown as Response
   )));
-  for (const env of ["CLAUDE_CONFIG_DIR", "CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME", "CCCLUB_SOURCES"]) {
+  for (const env of ["CLAUDE_CONFIG_DIR", "CODEX_HOME", "OPENCODE_DATA_DIR", "AMP_DATA_DIR", "PI_AGENT_DIR", "GROK_HOME", "ANTIGRAVITY_HOME", "CCCLUB_SOURCES"]) {
     vi.stubEnv(env, "");
   }
   await saveConfig(BASE_CONFIG);

@@ -228,6 +228,13 @@ describe("active split", () => {
       ...Array.from({ length: 2 }, () => activeRow("grok", now)),
     ];
     expect(readable(activeSplitHTML(rows, now))).toBe("Claude 3 : 2 Grok by last activity");
+
+    const agyRows = [
+      ...Array.from({ length: 2 }, () => activeRow("codex", now)),
+      activeRow("antigravity", now),
+    ];
+    expect(readable(activeSplitHTML(agyRows, now))).toBe("Codex 2 : 1 Antigravity by last activity");
+    expect(activeSplitHTML(agyRows, now)).toContain("/agent-icons/antigravity-light.svg");
   });
 
   it("keeps a third agent on the line instead of rounding it away", async () => {

@@ -243,6 +243,34 @@ describe("every collector emits canonical ISO timestamps", () => {
     expectCanonical("grok", await collectTimestamps("grok"));
   });
 
+  it("antigravity", async () => {
+    const agyHome = await makeTempDir();
+    const logsDir = join(agyHome, "brain", "conv-1", ".system_generated", "logs");
+    await mkdir(logsDir, { recursive: true });
+    await writeFile(join(logsDir, "transcript.jsonl"), [
+      JSON.stringify({
+        type: "USER_INPUT",
+        status: "DONE",
+        step_index: 0,
+        created_at: "2026-12-01T09:00:00Z",
+      }),
+      JSON.stringify({
+        type: "PLANNER_RESPONSE",
+        status: "DONE",
+        step_index: 1,
+        // Offset without milliseconds: collector must normalize to canonical UTC ISO.
+        created_at: "2026-12-01T11:00:05+02:00",
+        model: "gemini-3-pro-high",
+        input_tokens: 1_000,
+        output_tokens: 200,
+        cache_read_tokens: 500,
+      }),
+    ].join("\n"));
+    vi.stubEnv("ANTIGRAVITY_HOME", agyHome);
+
+    expectCanonical("antigravity", await collectTimestamps("antigravity"));
+  });
+
   it("cursor", () => {
     // The only API-backed collector: its events never touch the filesystem,
     // so it is driven through the same function the fetch path feeds.
